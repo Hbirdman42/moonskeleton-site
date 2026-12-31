@@ -41,17 +41,37 @@ const EMPTY: CartItem[] = [];
 let items: CartItem[] = EMPTY;
 let initialized = false;
 let listeners: Array<() => void> = [];
+let storageListening = false;
+
+function readFromStorage(): CartItem[] {
+  if (typeof window === "undefined") return EMPTY;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return EMPTY;
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) ? (parsed as CartItem[]) : EMPTY;
+  } catch {
+    return EMPTY;
+  }
+}
 
 function loadOnce() {
   if (initialized) return;
   initialized = true;
   if (typeof window === "undefined") return;
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) items = JSON.parse(stored) as CartItem[];
-  } catch {
-    // ignore malformed storage
-  }
+  items = readFromStorage();
+}
+
+function syncFromStorage() {
+  initialized = true;
+  if (typeof window === "undefined") return;
+  items = readFromStorage();
+}
+
+function handleStorageEvent(event: StorageEvent) {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  syncFromStorage();
+  for (const l of listeners) l();
 }
 
 function persist() {
@@ -70,8 +90,20 @@ function emit() {
 
 function subscribe(listener: () => void) {
   listeners.push(listener);
+  if (typeof window !== "undefined" && !storageListening) {
+    window.addEventListener("storage", handleStorageEvent);
+    storageListening = true;
+  }
   return () => {
     listeners = listeners.filter((l) => l !== listener);
+    if (
+      typeof window !== "undefined" &&
+      storageListening &&
+      listeners.length === 0
+    ) {
+      window.removeEventListener("storage", handleStorageEvent);
+      storageListening = false;
+    }
   };
 }
 
@@ -93,7 +125,7 @@ function getMountedServerSnapshot() {
 }
 
 function addItem(item: Omit<CartItem, "quantity">, quantity = 1) {
-  loadOnce();
+  syncFromStorage();
   const key = getCartItemKey(item);
   const existing = items.find((i) => getCartItemKey(i) === key);
   items = existing
@@ -105,13 +137,13 @@ function addItem(item: Omit<CartItem, "quantity">, quantity = 1) {
 }
 
 function removeItem(itemKey: string) {
-  loadOnce();
+  syncFromStorage();
   items = items.filter((i) => getCartItemKey(i) !== itemKey);
   emit();
 }
 
 function updateQuantity(itemKey: string, quantity: number) {
-  loadOnce();
+  syncFromStorage();
   items =
     quantity <= 0
       ? items.filter((i) => getCartItemKey(i) !== itemKey)
@@ -122,6 +154,7 @@ function updateQuantity(itemKey: string, quantity: number) {
 }
 
 function clear() {
+  initialized = true;
   items = EMPTY;
   emit();
 }
