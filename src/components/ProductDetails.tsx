@@ -11,7 +11,10 @@ import {
 const POPUP_STORE_URL =
   process.env.NEXT_PUBLIC_PRINTIFY_POPUP_URL ||
   "https://moonskeleton.printify.me";
-const HAS_SHOPIFY_DOMAIN = Boolean(process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN);
+const IS_SHOPIFY_CONFIGURED = Boolean(
+  process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN &&
+    process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN
+);
 
 export default function ProductDetails({
   product,
@@ -30,15 +33,16 @@ export default function ProductDetails({
     }
   );
 
-  const selectedVariant = product.variants.edges.find((e) =>
-    e.node.selectedOptions.every(
-      (opt) => selectedOptions[opt.name] === opt.value
-    )
-  )?.node;
+  const selectedVariant =
+    product.variants.edges.find((e) =>
+      e.node.selectedOptions.every(
+        (opt) => selectedOptions[opt.name] === opt.value
+      )
+    )?.node ?? product.variants.edges[0]?.node;
 
   const isShopifyFallback =
     !product.buyUrl &&
-    HAS_SHOPIFY_DOMAIN &&
+    IS_SHOPIFY_CONFIGURED &&
     Boolean(selectedVariant?.id.startsWith("gid://shopify/"));
   const buyUrl =
     product.buyUrl ||
