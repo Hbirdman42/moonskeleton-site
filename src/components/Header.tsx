@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useCart } from "@/lib/cart-context";
+
+const POPUP_STORE_URL =
+  process.env.NEXT_PUBLIC_PRINTIFY_POPUP_URL ||
+  "https://moonskeleton.printify.me";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { itemCount, mounted } = useCart();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
@@ -31,17 +33,14 @@ export default function Header() {
           >
             About
           </Link>
-          <Link
-            href="/cart"
-            className="relative text-sm font-medium text-muted hover:text-accent transition-colors"
+          <a
+            href={POPUP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-muted hover:text-accent transition-colors"
           >
-            Cart
-            {mounted && itemCount > 0 && (
-              <span className="absolute -right-4 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent-dim px-1 text-[10px] font-bold text-white">
-                {itemCount}
-              </span>
-            )}
-          </Link>
+            Shop Store &rarr;
+          </a>
         </div>
 
         {/* Mobile menu button */}
@@ -84,13 +83,15 @@ export default function Header() {
           >
             About
           </Link>
-          <Link
-            href="/cart"
+          <a
+            href={POPUP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="block text-sm font-medium text-muted hover:text-accent"
             onClick={() => setMobileOpen(false)}
           >
-            Cart{mounted && itemCount > 0 ? ` (${itemCount})` : ""}
-          </Link>
+            Shop Store &rarr;
+          </a>
         </div>
       )}
     </header>

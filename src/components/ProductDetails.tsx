@@ -2,9 +2,19 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { formatPrice, getCheckoutUrl, type ShopifyProduct } from "@/lib/shopify";
-import { useCart } from "@/lib/cart-context";
+import {
+  formatPrice,
+  getCheckoutUrl,
+  type ShopifyProduct,
+} from "@/lib/shopify";
+
+const POPUP_STORE_URL =
+  process.env.NEXT_PUBLIC_PRINTIFY_POPUP_URL ||
+  "https://moonskeleton.printify.me";
+const IS_SHOPIFY_CONFIGURED = Boolean(
+  process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN &&
+    process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN
+);
 
 export default function ProductDetails({
   product,
@@ -12,8 +22,6 @@ export default function ProductDetails({
   product: ShopifyProduct;
 }) {
   const images = product.images.edges.map((e) => e.node);
-  const { addItem } = useCart();
-  const [added, setAdded] = useState(false);
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(
     () => {
@@ -31,11 +39,15 @@ export default function ProductDetails({
     )
   )?.node;
 
-  const storeDomain =
-    process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || "moonskeleton.com";
-  const buyUrl = selectedVariant
-    ? getCheckoutUrl(selectedVariant.id)
-    : `https://${storeDomain}/products/${product.handle}`;
+  const isShopifyFallback =
+    !product.buyUrl &&
+    IS_SHOPIFY_CONFIGURED &&
+    product.id.startsWith("gid://shopify/");
+  const buyUrl = isShopifyFallback
+    ? selectedVariant
+      ? getCheckoutUrl(selectedVariant.id)
+      : null
+    : product.buyUrl || POPUP_STORE_URL;
 
   const currentImage = images[selectedImageIdx];
 
@@ -50,22 +62,6 @@ export default function ProductDetails({
       const idx = images.findIndex((img) => img.url === variantImageUrl);
       if (idx >= 0) setSelectedImageIdx(idx);
     }
-  }
-
-  function handleAddToCart() {
-    if (!selectedVariant) return;
-    addItem({
-      variantId: selectedVariant.id,
-      productHandle: product.handle,
-      productTitle: product.title,
-      variantTitle: selectedVariant.selectedOptions
-        .map((o) => o.value)
-        .join(" / "),
-      price: selectedVariant.price,
-      image: selectedVariant.image?.url ?? currentImage?.url ?? images[0]?.url ?? null,
-    });
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
   }
 
   return (
@@ -150,30 +146,31 @@ export default function ProductDetails({
           </div>
         ))}
 
-        {/* Add to cart + checkout */}
+        {/* Buy button */}
         <div className="space-y-3">
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            disabled={!selectedVariant || !selectedVariant.availableForSale}
-            className="inline-flex items-center justify-center w-full px-8 py-4 rounded-lg bg-accent-dim text-white text-lg font-bold hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {added ? "Added to cart \u2713" : "Add to Cart"}
-          </button>
-          <Link
-            href="/cart"
-            className="inline-flex items-center justify-center w-full px-8 py-3 rounded-lg border border-foreground/30 text-foreground text-sm font-semibold hover:border-accent hover:text-accent transition-colors"
-          >
-            View Cart
-          </Link>
-          <a
-            href={buyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block text-center text-xs text-muted hover:text-accent transition-colors"
-          >
-            or buy this item now &rarr;
-          </a>
+          {buyUrl ? (
+            <a
+              href={buyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-full px-8 py-4 rounded-lg bg-accent-dim text-white text-lg font-bold hover:bg-accent transition-colors"
+            >
+              {isShopifyFallback ? "Buy Now" : "Buy on Printify"} &rarr;
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center justify-center w-full px-8 py-4 rounded-lg bg-surface-light border border-border text-muted text-lg font-bold cursor-not-allowed"
+            >
+              Select an available option
+            </button>
+          )}
+          <p className="text-center text-xs text-muted">
+            {isShopifyFallback
+              ? "Secure checkout powered by Shopify."
+              : "Secure checkout, printing, and shipping handled by Printify."}
+          </p>
         </div>
 
         {selectedVariant && !selectedVariant.availableForSale && (
