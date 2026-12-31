@@ -316,6 +316,7 @@ export async function getPrintifyCollections(): Promise<ShopifyCollection[]> {
     handle: string;
     description: string;
     products: ShopifyProduct[];
+    preferThumbnail?: (product: ShopifyProduct) => boolean;
   }> = [
     {
       id: "printify-collection-gizz-gear",
@@ -323,6 +324,7 @@ export async function getPrintifyCollections(): Promise<ShopifyCollection[]> {
       handle: "gizz-gear",
       description: "King Gizzard & the Lizard Wizard inspired merch",
       products: gizzGear,
+      preferThumbnail: (p) => /\b(shirt|tee)\b/i.test(p.title),
     },
     {
       id: "printify-collection-originals",
@@ -330,6 +332,8 @@ export async function getPrintifyCollections(): Promise<ShopifyCollection[]> {
       handle: "moon-skeleton-originals",
       description: "Original designs by Moon Skeleton",
       products: originals,
+      preferThumbnail: (p) =>
+        /moon\s*skeleton/i.test(p.title) || !BLANKET_RE.test(p.title),
     },
     {
       id: "printify-collection-blankets",
@@ -340,16 +344,41 @@ export async function getPrintifyCollections(): Promise<ShopifyCollection[]> {
     },
   ];
 
-  return definitions.map((def) => ({
-    id: def.id,
-    title: def.title,
-    handle: def.handle,
-    description: def.description,
-    image: def.products[0]?.images.edges[0]?.node ?? null,
-    products: {
-      edges: def.products.map((node) => ({ node })),
-    },
-  }));
+  const usedThumbnailUrls = new Set<string>();
+
+  return definitions.map((def) => {
+    const getImg = (p: ShopifyProduct) => p.images.edges[0]?.node ?? null;
+    const chosen =
+      (def.preferThumbnail
+        ? def.products.find((p) => {
+            const img = getImg(p);
+            return (
+              img &&
+              !usedThumbnailUrls.has(img.url) &&
+              def.preferThumbnail!(p)
+            );
+          })
+        : undefined) ??
+      def.products.find((p) => {
+        const img = getImg(p);
+        return img && !usedThumbnailUrls.has(img.url);
+      }) ??
+      def.products[0];
+
+    const image = chosen ? getImg(chosen) : null;
+    if (image) usedThumbnailUrls.add(image.url);
+
+    return {
+      id: def.id,
+      title: def.title,
+      handle: def.handle,
+      description: def.description,
+      image,
+      products: {
+        edges: def.products.map((node) => ({ node })),
+      },
+    };
+  });
 }
 
 const COLLECTION_HANDLE_ALIASES: Record<string, string> = {
