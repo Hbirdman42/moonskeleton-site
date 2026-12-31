@@ -2,11 +2,16 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { formatPrice, type ShopifyProduct } from "@/lib/shopify";
+import {
+  formatPrice,
+  getCheckoutUrl,
+  type ShopifyProduct,
+} from "@/lib/shopify";
 
 const POPUP_STORE_URL =
   process.env.NEXT_PUBLIC_PRINTIFY_POPUP_URL ||
   "https://moonskeleton.printify.me";
+const HAS_SHOPIFY_DOMAIN = Boolean(process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN);
 
 export default function ProductDetails({
   product,
@@ -31,7 +36,15 @@ export default function ProductDetails({
     )
   )?.node;
 
-  const buyUrl = product.buyUrl || POPUP_STORE_URL;
+  const isShopifyFallback =
+    !product.buyUrl &&
+    HAS_SHOPIFY_DOMAIN &&
+    Boolean(selectedVariant?.id.startsWith("gid://shopify/"));
+  const buyUrl =
+    product.buyUrl ||
+    (isShopifyFallback && selectedVariant
+      ? getCheckoutUrl(selectedVariant.id)
+      : POPUP_STORE_URL);
 
   const currentImage = images[selectedImageIdx];
 
@@ -130,7 +143,7 @@ export default function ProductDetails({
           </div>
         ))}
 
-        {/* Buy on Printify */}
+        {/* Buy button */}
         <div className="space-y-3">
           <a
             href={buyUrl}
@@ -138,10 +151,12 @@ export default function ProductDetails({
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center w-full px-8 py-4 rounded-lg bg-accent-dim text-white text-lg font-bold hover:bg-accent transition-colors"
           >
-            Buy on Printify &rarr;
+            {isShopifyFallback ? "Buy Now" : "Buy on Printify"} &rarr;
           </a>
           <p className="text-center text-xs text-muted">
-            Secure checkout, printing, and shipping handled by Printify.
+            {isShopifyFallback
+              ? "Secure checkout powered by Shopify."
+              : "Secure checkout, printing, and shipping handled by Printify."}
           </p>
         </div>
 
