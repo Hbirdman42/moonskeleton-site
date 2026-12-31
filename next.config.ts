@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "d123s6f1z9g2wk.cloudfront.net",
+      },
+      {
+        protocol: "https",
         hostname: "cdn.shopify.com",
       },
       {
