@@ -37,15 +37,47 @@ const ALLOWED_COUNTRIES: Stripe.Checkout.SessionCreateParams.ShippingAddressColl
     "JP",
   ];
 
+const DEFAULT_SITE_ORIGIN = "https://www.moonskeleton.com";
+
+function getAllowedOrigins(): Set<string> {
+  const allowed = new Set<string>([
+    "https://www.moonskeleton.com",
+    "https://moonskeleton.com",
+  ]);
+  for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]) {
+    if (host) {
+      allowed.add(
+        `https://${host.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`
+      );
+    }
+  }
+  return allowed;
+}
+
 function getSiteOrigin(request: Request): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
   }
-  const origin = request.headers.get("origin");
-  if (origin && /^https?:\/\//.test(origin)) {
-    return origin.replace(/\/+$/, "");
+  const originHeader = request.headers.get("origin");
+  if (originHeader) {
+    try {
+      const parsed = new URL(originHeader);
+      const normalized = parsed.origin;
+      if (getAllowedOrigins().has(normalized)) {
+        return normalized;
+      }
+      if (
+        process.env.NODE_ENV !== "production" &&
+        (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") &&
+        (parsed.protocol === "http:" || parsed.protocol === "https:")
+      ) {
+        return normalized;
+      }
+    } catch {
+      // ignore malformed origin header
+    }
   }
-  return "https://www.moonskeleton.com";
+  return DEFAULT_SITE_ORIGIN;
 }
 
 function toAbsoluteUrl(url: string | null | undefined, origin: string): string | null {
