@@ -3,6 +3,7 @@
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 
 export interface CartItem {
+  productId?: string;
   variantId: string;
   productHandle: string;
   productTitle: string;
@@ -12,14 +13,22 @@ export interface CartItem {
   quantity: number;
 }
 
+export function getCartItemKey(
+  item: Pick<CartItem, "productId" | "variantId">
+): string {
+  return item.productId
+    ? `${item.productId}:${item.variantId}`
+    : item.variantId;
+}
+
 interface CartContextValue {
   items: CartItem[];
   itemCount: number;
   subtotal: number;
   currencyCode: string;
   addItem: (item: Omit<CartItem, "quantity">, quantity?: number) => void;
-  removeItem: (variantId: string) => void;
-  updateQuantity: (variantId: string, quantity: number) => void;
+  removeItem: (itemKey: string) => void;
+  updateQuantity: (itemKey: string, quantity: number) => void;
   clear: () => void;
   mounted: boolean;
 }
@@ -32,16 +41,41 @@ const EMPTY: CartItem[] = [];
 let items: CartItem[] = EMPTY;
 let initialized = false;
 let listeners: Array<() => void> = [];
+let storageListening = false;
+let storageWritable = true;
+
+function readFromStorage(): CartItem[] | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return EMPTY;
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) ? (parsed as CartItem[]) : null;
+  } catch {
+    return null;
+  }
+}
 
 function loadOnce() {
   if (initialized) return;
   initialized = true;
-  if (typeof window === "undefined") return;
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) items = JSON.parse(stored) as CartItem[];
-  } catch {
-    // ignore malformed storage
+  const stored = readFromStorage();
+  if (stored !== null) items = stored;
+}
+
+function syncFromStorage() {
+  initialized = true;
+  if (!storageWritable) return;
+  const stored = readFromStorage();
+  if (stored !== null) items = stored;
+}
+
+function handleStorageEvent(event: StorageEvent) {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  const stored = readFromStorage();
+  if (stored !== null) {
+    items = stored;
+    for (const l of listeners) l();
   }
 }
 
@@ -49,8 +83,9 @@ function persist() {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    storageWritable = true;
   } catch {
-    // ignore storage write failures
+    storageWritable = false;
   }
 }
 
@@ -61,8 +96,20 @@ function emit() {
 
 function subscribe(listener: () => void) {
   listeners.push(listener);
+  if (typeof window !== "undefined" && !storageListening) {
+    window.addEventListener("storage", handleStorageEvent);
+    storageListening = true;
+  }
   return () => {
     listeners = listeners.filter((l) => l !== listener);
+    if (
+      typeof window !== "undefined" &&
+      storageListening &&
+      listeners.length === 0
+    ) {
+      window.removeEventListener("storage", handleStorageEvent);
+      storageListening = false;
+    }
   };
 }
 
@@ -84,36 +131,36 @@ function getMountedServerSnapshot() {
 }
 
 function addItem(item: Omit<CartItem, "quantity">, quantity = 1) {
-  loadOnce();
-  const existing = items.find((i) => i.variantId === item.variantId);
+  syncFromStorage();
+  const key = getCartItemKey(item);
+  const existing = items.find((i) => getCartItemKey(i) === key);
   items = existing
     ? items.map((i) =>
-        i.variantId === item.variantId
-          ? { ...i, quantity: i.quantity + quantity }
-          : i
+        getCartItemKey(i) === key ? { ...i, quantity: i.quantity + quantity } : i
       )
     : [...items, { ...item, quantity }];
   emit();
 }
 
-function removeItem(variantId: string) {
-  loadOnce();
-  items = items.filter((i) => i.variantId !== variantId);
+function removeItem(itemKey: string) {
+  syncFromStorage();
+  items = items.filter((i) => getCartItemKey(i) !== itemKey);
   emit();
 }
 
-function updateQuantity(variantId: string, quantity: number) {
-  loadOnce();
+function updateQuantity(itemKey: string, quantity: number) {
+  syncFromStorage();
   items =
     quantity <= 0
-      ? items.filter((i) => i.variantId !== variantId)
+      ? items.filter((i) => getCartItemKey(i) !== itemKey)
       : items.map((i) =>
-          i.variantId === variantId ? { ...i, quantity } : i
+          getCartItemKey(i) === itemKey ? { ...i, quantity } : i
         );
   emit();
 }
 
 function clear() {
+  initialized = true;
   items = EMPTY;
   emit();
 }
@@ -163,19 +210,4 @@ export function useCart() {
     throw new Error("useCart must be used within a CartProvider");
   }
   return ctx;
-}
-
-/**
- * Build a Shopify cart permalink for all items so the customer only leaves
- * the site at the final payment step.
- * Format: https://{domain}/cart/{variantId}:{qty},{variantId}:{qty}
- */
-export function buildShopifyCheckoutUrl(cartItems: CartItem[]): string {
-  const domain =
-    process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || "moonskeleton.com";
-  const parts = cartItems.map((i) => {
-    const id = i.variantId.replace("gid://shopify/ProductVariant/", "");
-    return `${id}:${i.quantity}`;
-  });
-  return `https://${domain}/cart/${parts.join(",")}`;
 }

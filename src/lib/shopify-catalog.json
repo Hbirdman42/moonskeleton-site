@@ -1,0 +1,468 @@
+{
+  "collections": [
+    {
+      "handle": "gizz-gear",
+      "title": "Gizz Shirts",
+      "description": "Gizz Shirts",
+      "image": "/mockups/432a4f514d22.webp",
+      "products": [
+        "dark-side-of-the-gizz-t-shirt",
+        "dont-shove-me-ill-gizz-baby-tee-funny-king-gizzard-fan-shirt",
+        "pulp-fiction-lizard-wizard-crocodile-fishes-parody-shirt-king-gizzard-meme-shirt",
+        "big-fig-wasp-unisex-jersey-tee-unique-insect-shirt-nature-lover-gift-animal-tee-eco-friendly-fashion-fun-summer-wear",
+        "ate-the-wrong-pill-tee-psychedelic-retro-king-gizzard-shirt",
+        "gizzard-skull-shirt-punk-rock-band-parody-tee-indie-psych-rock-graphic-shirt",
+        "rattlesnake-repeat-blue-and-yellow-shirt",
+        "that-wasnt-very-lizard-wizard-of-you-shirt-funny-king-gizzard-gift-shirt",
+        "infest-the-rats-nest-t-shirt-king-gizzard-and-the-lizard-wizard-rock-tee-heavy-metal-album-inspired-shirt",
+        "gizz-on-my-chest-tie-dye-shirt-funny-king-gizzard-and-the-lizard-wizard-band-tee",
+        "rattlesnake-repeat-shit",
+        "gila-monster-kaiju-t-shirt-psychedelic-king-gizzard-and-the-lizard-wizard-rock-tee",
+        "king-glizzy-funny-hot-dog-shirt-hot-dog-alligator-parody-king-gizzard-band-tee",
+        "dont-shove-me-ill-gizz-shirt-funny-king-gizzard-crop-top",
+        "king-gizzard-road-train-graphic-t-shirt-vintage-locomotive-desert-art-tee-psychedelic-rock-style-nonagon-infinity-gear",
+        "gizz-on-my-chest-shirt-funny-king-gizzard-and-the-lizard-wizard-band-tee",
+        "rattlesnake-repeat-tote-bag",
+        "rattlesnake-repeat-woven-tote"
+      ]
+    },
+    {
+      "handle": "moon-skeleton-original-designs",
+      "title": "Moon Skeleton Originals",
+      "description": "Moon Skeleton Original Designs",
+      "image": "/mockups/d378d5352e68.webp",
+      "products": [
+        "moon-skeleton-tee-cute-vibes-apparel",
+        "moon-skeleton-woven-blanket-skeleton-blanket-throw",
+        "pet-tag",
+        "mosh-for-jesus-shirt-funny-heavy-metal-christian-tee"
+      ]
+    },
+    {
+      "handle": "big-ass-blankets",
+      "title": "Gizz Blankets",
+      "description": "Gizz Blankets",
+      "image": "/mockups/7a76f0e25330.webp",
+      "products": [
+        "dark-side-of-the-gizzard-woven-blanket-king-gizzard-parody-prism-throw",
+        "big-fig-wasp-woven-blanket",
+        "rattlesnake-repeat-woven-blanket",
+        "nonagon-infinity-woven-blanket-king-gizzard-throw",
+        "fire-water-alien-metal-woven-blanket",
+        "ate-the-wrong-woven-blanket",
+        "stu-guitar-woven-blanket-king-gizzard-rats-nest-guitar-throw",
+        "pulp-fiction-king-gizzard-mushroom-blanket"
+      ]
+    }
+  ],
+  "products": {
+    "dark-side-of-the-gizz-t-shirt": {
+      "handle": "dark-side-of-the-gizz-t-shirt",
+      "title": "Dark side of the Gizz T shirt",
+      "images": [
+        "/mockups/fc2039531a4d.webp",
+        "/mockups/8d29c46ac11a.webp",
+        "/mockups/4e1c20e36840.webp",
+        "/mockups/238555a94694.webp",
+        "/mockups/4a47f8a743ed.webp",
+        "/mockups/d59aa38be984.webp",
+        "/mockups/287bb5dbb248.webp"
+      ]
+    },
+    "dont-shove-me-ill-gizz-baby-tee-funny-king-gizzard-fan-shirt": {
+      "handle": "dont-shove-me-ill-gizz-baby-tee-funny-king-gizzard-fan-shirt",
+      "title": "Don't Shove Me I'll Gizz Baby Tee",
+      "images": [
+        "/mockups/ce596a4ab83a.webp",
+        "/mockups/74be4898a74c.webp",
+        "/mockups/8c479cd773d9.webp",
+        "/mockups/f568b6cc118f.webp",
+        "/mockups/c4edda1aa805.webp",
+        "/mockups/8f3dd20dcb28.webp",
+        "/mockups/266d1f94156a.webp"
+      ]
+    },
+    "pulp-fiction-lizard-wizard-crocodile-fishes-parody-shirt-king-gizzard-meme-shirt": {
+      "handle": "pulp-fiction-lizard-wizard-crocodile-fishes-parody-shirt-king-gizzard-meme-shirt",
+      "title": "Pulp Fiction Gator Fishes Parody Shirt",
+      "images": [
+        "/mockups/77cc378177be.webp",
+        "/mockups/a4a72fba2d3f.webp",
+        "/mockups/cd21c2d63a25.webp",
+        "/mockups/384c89d35921.webp",
+        "/mockups/ddaf22aae22c.webp",
+        "/mockups/3de04c71b3f7.webp",
+        "/mockups/fe1c2d0b2b86.webp",
+        "/mockups/272f24c525c3.webp"
+      ]
+    },
+    "big-fig-wasp-unisex-jersey-tee-unique-insect-shirt-nature-lover-gift-animal-tee-eco-friendly-fashion-fun-summer-wear": {
+      "handle": "big-fig-wasp-unisex-jersey-tee-unique-insect-shirt-nature-lover-gift-animal-tee-eco-friendly-fashion-fun-summer-wear",
+      "title": "Big Fig Wasp Tee",
+      "images": [
+        "/mockups/9e9c019120b5.webp",
+        "/mockups/89aab18ccff0.webp",
+        "/mockups/877c492556b4.webp",
+        "/mockups/285de710708b.webp",
+        "/mockups/7122674dd23c.webp",
+        "/mockups/3eecdb5a84c6.webp",
+        "/mockups/6f43876ffd48.webp",
+        "/mockups/23b567f3820b.webp",
+        "/mockups/235afc3ecbe8.webp"
+      ]
+    },
+    "ate-the-wrong-pill-tee-psychedelic-retro-king-gizzard-shirt": {
+      "handle": "ate-the-wrong-pill-tee-psychedelic-retro-king-gizzard-shirt",
+      "title": "Ate The Wrong Shirt",
+      "images": [
+        "/mockups/0f266ffe1085.webp",
+        "/mockups/aa7bde10b17d.webp",
+        "/mockups/e7b11c57b331.webp",
+        "/mockups/24ce1b523f24.webp",
+        "/mockups/c0466d09145a.webp",
+        "/mockups/97f1229d303b.webp",
+        "/mockups/3c60f4585c2f.webp",
+        "/mockups/efdc86625a13.webp",
+        "/mockups/e9c75d093541.webp",
+        "/mockups/420b3de9ae45.webp"
+      ]
+    },
+    "gizzard-skull-shirt-punk-rock-band-parody-tee-indie-psych-rock-graphic-shirt": {
+      "handle": "gizzard-skull-shirt-punk-rock-band-parody-tee-indie-psych-rock-graphic-shirt",
+      "title": "Misfits Ghost- Gizzard Shirt",
+      "images": [
+        "/mockups/4cd83dc59689.webp",
+        "/mockups/31cffb1d5ba0.webp",
+        "/mockups/ac604fafe849.webp",
+        "/mockups/24a685fdbd16.webp"
+      ]
+    },
+    "rattlesnake-repeat-blue-and-yellow-shirt": {
+      "handle": "rattlesnake-repeat-blue-and-yellow-shirt",
+      "title": "Rattlesnake Repeat Blue and Yellow Shirt",
+      "images": [
+        "/mockups/20ac907ce69b.webp",
+        "/mockups/3a5a78930522.webp",
+        "/mockups/1eed25d44d72.webp",
+        "/mockups/ea10457200a1.webp",
+        "/mockups/1f720b7b67fd.webp",
+        "/mockups/ae32930d588c.webp",
+        "/mockups/1c56c9d968cd.webp",
+        "/mockups/20c24746e865.webp",
+        "/mockups/961e91b2a9e2.webp",
+        "/mockups/83a067ef0658.webp",
+        "/mockups/cdd79db7b4df.webp"
+      ]
+    },
+    "that-wasnt-very-lizard-wizard-of-you-shirt-funny-king-gizzard-gift-shirt": {
+      "handle": "that-wasnt-very-lizard-wizard-of-you-shirt-funny-king-gizzard-gift-shirt",
+      "title": "That Wasn't Very Lizard Wizard Of You Shirt",
+      "images": [
+        "/mockups/f8682485818c.webp",
+        "/mockups/628ae6b38533.webp",
+        "/mockups/6b06681318a5.webp",
+        "/mockups/78dc90a3ad0a.webp",
+        "/mockups/4e769523806d.webp",
+        "/mockups/96c1eb7e2f18.webp"
+      ]
+    },
+    "infest-the-rats-nest-t-shirt-king-gizzard-and-the-lizard-wizard-rock-tee-heavy-metal-album-inspired-shirt": {
+      "handle": "infest-the-rats-nest-t-shirt-king-gizzard-and-the-lizard-wizard-rock-tee-heavy-metal-album-inspired-shirt",
+      "title": "Infest the Rats Nest Vol4 T Shirt",
+      "images": [
+        "/mockups/201cd40b32c1.webp",
+        "/mockups/376b75d907e7.webp",
+        "/mockups/ec916fcf2185.webp",
+        "/mockups/ee556eb97970.webp",
+        "/mockups/2cfe73c49285.webp",
+        "/mockups/6bbc61ae1d6e.webp",
+        "/mockups/8c59e0741c80.webp"
+      ]
+    },
+    "gizz-on-my-chest-tie-dye-shirt-funny-king-gizzard-and-the-lizard-wizard-band-tee": {
+      "handle": "gizz-on-my-chest-tie-dye-shirt-funny-king-gizzard-and-the-lizard-wizard-band-tee",
+      "title": "Gizz On My Chest Tie Dye Shirt",
+      "images": [
+        "/mockups/ac9cea67e2ed.webp",
+        "/mockups/af59f1c37c31.webp",
+        "/mockups/55ed68f25aec.webp"
+      ]
+    },
+    "rattlesnake-repeat-shit": {
+      "handle": "rattlesnake-repeat-shit",
+      "title": "Rattlesnake Repeat Shit",
+      "images": [
+        "/mockups/8858660c574e.webp",
+        "/mockups/664fbb071148.webp",
+        "/mockups/480e45f74c38.webp",
+        "/mockups/db4cc7258d17.webp",
+        "/mockups/ee6c622fc462.webp",
+        "/mockups/361744f37f59.webp",
+        "/mockups/d4a93d320f7c.webp",
+        "/mockups/bdff09cbc1fe.webp",
+        "/mockups/2c44c19b749e.webp",
+        "/mockups/d3f7756f7504.webp",
+        "/mockups/bcdba8a9547a.webp",
+        "/mockups/ed95890c56d8.webp",
+        "/mockups/7cfcc9bec107.webp",
+        "/mockups/9c0668e87197.webp",
+        "/mockups/b739a35387ba.webp",
+        "/mockups/b88d50649c39.webp",
+        "/mockups/c719fa5ba868.webp"
+      ]
+    },
+    "gila-monster-kaiju-t-shirt-psychedelic-king-gizzard-and-the-lizard-wizard-rock-tee": {
+      "handle": "gila-monster-kaiju-t-shirt-psychedelic-king-gizzard-and-the-lizard-wizard-rock-tee",
+      "title": "Gila Monster Kaiju Shirt",
+      "images": [
+        "/mockups/309ab1f8a9f9.webp",
+        "/mockups/06164999a1ca.webp",
+        "/mockups/b29761a90a35.webp",
+        "/mockups/a828eff940e5.webp",
+        "/mockups/df1d02840b1a.webp",
+        "/mockups/2aa26e714a64.webp",
+        "/mockups/e1fdf213b1ec.webp",
+        "/mockups/6432421cefba.webp",
+        "/mockups/9c8ca426c6c8.webp",
+        "/mockups/3293aec425e9.webp",
+        "/mockups/7889ecf95744.webp",
+        "/mockups/8fca2f625967.webp",
+        "/mockups/a64111e30078.webp"
+      ]
+    },
+    "king-glizzy-funny-hot-dog-shirt-hot-dog-alligator-parody-king-gizzard-band-tee": {
+      "handle": "king-glizzy-funny-hot-dog-shirt-hot-dog-alligator-parody-king-gizzard-band-tee",
+      "title": "King Glizzy Hot Dog Shirt",
+      "images": [
+        "/mockups/e08a69d760e1.webp",
+        "/mockups/59b38dd692dc.webp",
+        "/mockups/288b406b0c8e.webp",
+        "/mockups/fd173e0f6708.webp",
+        "/mockups/c368deeabd9c.webp",
+        "/mockups/b0e0e146ac2a.webp",
+        "/mockups/afb8392c7c03.webp",
+        "/mockups/2e7b1c9ddcb6.webp",
+        "/mockups/bd39a8ea3132.webp",
+        "/mockups/b7ee81bc8518.webp",
+        "/mockups/392c3607d644.webp",
+        "/mockups/947d12dd611f.webp"
+      ]
+    },
+    "dont-shove-me-ill-gizz-shirt-funny-king-gizzard-crop-top": {
+      "handle": "dont-shove-me-ill-gizz-shirt-funny-king-gizzard-crop-top",
+      "title": "Don't Shove Me I'll Gizz Crop Tee",
+      "images": [
+        "/mockups/f222233f7982.webp",
+        "/mockups/40f3312716a8.webp",
+        "/mockups/a4baddd00397.webp",
+        "/mockups/64a582d6ffbd.webp",
+        "/mockups/9e858ffb3445.webp",
+        "/mockups/a5b3a013fe89.webp",
+        "/mockups/c11b1bf4ec64.webp",
+        "/mockups/78ff140a186c.webp"
+      ]
+    },
+    "king-gizzard-road-train-graphic-t-shirt-vintage-locomotive-desert-art-tee-psychedelic-rock-style-nonagon-infinity-gear": {
+      "handle": "king-gizzard-road-train-graphic-t-shirt-vintage-locomotive-desert-art-tee-psychedelic-rock-style-nonagon-infinity-gear",
+      "title": "Road Train graphic T-shirt",
+      "images": [
+        "/mockups/ee7059880cff.webp",
+        "/mockups/77b9f50b169c.webp",
+        "/mockups/240cef0d3ca2.webp",
+        "/mockups/bd21b5078899.webp",
+        "/mockups/fb7c644ff69e.webp",
+        "/mockups/e4c7944e36e4.webp",
+        "/mockups/d13ded990ab7.webp",
+        "/mockups/f19d661662ec.webp",
+        "/mockups/0d5314eee84b.webp",
+        "/mockups/51a420c3eb19.webp",
+        "/mockups/43127e24250b.webp",
+        "/mockups/5fae5bca55df.webp"
+      ]
+    },
+    "gizz-on-my-chest-shirt-funny-king-gizzard-and-the-lizard-wizard-band-tee": {
+      "handle": "gizz-on-my-chest-shirt-funny-king-gizzard-and-the-lizard-wizard-band-tee",
+      "title": "Gizz On My Chest Shirt",
+      "images": [
+        "/mockups/5de2db4f432d.webp",
+        "/mockups/b35cc68eb38e.webp",
+        "/mockups/88da49142d37.webp",
+        "/mockups/9a74ce9ad2e0.webp",
+        "/mockups/fb112a9bf8bf.webp",
+        "/mockups/def47ad3c81a.webp",
+        "/mockups/50754fd30020.webp",
+        "/mockups/884965a81b80.webp"
+      ]
+    },
+    "rattlesnake-repeat-tote-bag": {
+      "handle": "rattlesnake-repeat-tote-bag",
+      "title": "RATTLESNAKE repeat Tote Bag",
+      "images": [
+        "/mockups/e1d35ea5ac23.webp",
+        "/mockups/f6bbf837a084.webp",
+        "/mockups/2189daac5890.webp",
+        "/mockups/f88de70ba491.webp",
+        "/mockups/5df3baa2a359.webp",
+        "/mockups/3fd253c367da.webp",
+        "/mockups/51f7008589b5.webp",
+        "/mockups/41d4f5da72e0.webp"
+      ]
+    },
+    "rattlesnake-repeat-woven-tote": {
+      "handle": "rattlesnake-repeat-woven-tote",
+      "title": "Rattlesnake repeat Woven Tote",
+      "images": [
+        "/mockups/cdcab98e7d00.webp",
+        "/mockups/3dbb9ca579a5.webp",
+        "/mockups/4900fcbfd656.webp"
+      ]
+    },
+    "moon-skeleton-tee-cute-vibes-apparel": {
+      "handle": "moon-skeleton-tee-cute-vibes-apparel",
+      "title": "Moon Skeleton Tee, Cute Vibes Apparel",
+      "images": [
+        "/mockups/a459398c90f5.webp",
+        "/mockups/9bb272ca4d04.webp",
+        "/mockups/feecac93c2cb.webp",
+        "/mockups/573f204a9f51.webp"
+      ]
+    },
+    "moon-skeleton-woven-blanket-skeleton-blanket-throw": {
+      "handle": "moon-skeleton-woven-blanket-skeleton-blanket-throw",
+      "title": "Moon Skeleton Woven Blanket",
+      "images": [
+        "/mockups/9b338093c89b.webp",
+        "/mockups/777f13b6320d.webp",
+        "/mockups/9db88225f611.webp",
+        "/mockups/b1e64ab2f673.webp",
+        "/mockups/6addc37c5c4a.webp",
+        "/mockups/9b7823647e26.webp",
+        "/mockups/53f863a4fa7c.webp",
+        "/mockups/7ccaf93c08c4.webp",
+        "/mockups/40ab43e69415.webp"
+      ]
+    },
+    "pet-tag": {
+      "handle": "pet-tag",
+      "title": "MS Collar tag",
+      "images": [
+        "/mockups/e6664edcd638.webp",
+        "/mockups/31de21379c2c.webp",
+        "/mockups/473f3f347b59.webp",
+        "/mockups/cb66292e348a.webp"
+      ]
+    },
+    "mosh-for-jesus-shirt-funny-heavy-metal-christian-tee": {
+      "handle": "mosh-for-jesus-shirt-funny-heavy-metal-christian-tee",
+      "title": "Mosh For Jesus Shirt",
+      "images": [
+        "/mockups/65b35d5d00cb.webp",
+        "/mockups/a8b1dbb65b7a.webp",
+        "/mockups/754b58eccb9c.webp",
+        "/mockups/1205cdf2be46.webp",
+        "/mockups/afde8d315856.webp",
+        "/mockups/447c540e6cc7.webp"
+      ]
+    },
+    "dark-side-of-the-gizzard-woven-blanket-king-gizzard-parody-prism-throw": {
+      "handle": "dark-side-of-the-gizzard-woven-blanket-king-gizzard-parody-prism-throw",
+      "title": "Dark side of the Gizz Woven Blanket",
+      "images": [
+        "/mockups/cd33a0ea3cf5.webp",
+        "/mockups/6b93eca5f6b2.webp",
+        "/mockups/2192b28e66ed.webp",
+        "/mockups/c658990216bc.webp",
+        "/mockups/864f175a6229.webp",
+        "/mockups/103bf21dabeb.webp",
+        "/mockups/3d0b7afc8fc5.webp",
+        "/mockups/3c8ca2762cf2.webp"
+      ]
+    },
+    "big-fig-wasp-woven-blanket": {
+      "handle": "big-fig-wasp-woven-blanket",
+      "title": "Big Fig Wasp Woven Blanket",
+      "images": [
+        "/mockups/5a3d7e13504e.webp",
+        "/mockups/a133a4752260.webp",
+        "/mockups/479ce17cb68f.webp",
+        "/mockups/c61cd6dc3b9a.webp",
+        "/mockups/6ec6bd7670e1.webp",
+        "/mockups/e1d79774f62d.webp",
+        "/mockups/56c69db687d3.webp"
+      ]
+    },
+    "rattlesnake-repeat-woven-blanket": {
+      "handle": "rattlesnake-repeat-woven-blanket",
+      "title": "Rattlesnake Repeat Woven Blanket",
+      "images": [
+        "/mockups/1efff052d3bc.webp",
+        "/mockups/0ece44336f92.webp",
+        "/mockups/281ebe46177b.webp",
+        "/mockups/1ab9a7a0fb5e.webp",
+        "/mockups/1d079ea9d75d.webp",
+        "/mockups/4ab6301073e9.webp",
+        "/mockups/33daa09d0fd1.webp",
+        "/mockups/4c6afead055b.webp"
+      ]
+    },
+    "nonagon-infinity-woven-blanket-king-gizzard-throw": {
+      "handle": "nonagon-infinity-woven-blanket-king-gizzard-throw",
+      "title": "Nonagon Infinity Woven Blanket",
+      "images": [
+        "/mockups/c42e2cade536.webp",
+        "/mockups/846c7b0824bd.webp",
+        "/mockups/ae912f31b9cf.webp",
+        "/mockups/48a23ee1a4f0.webp",
+        "/mockups/b8fb51808e00.webp",
+        "/mockups/bf094edfbf10.webp",
+        "/mockups/f0c61926e279.webp"
+      ]
+    },
+    "fire-water-alien-metal-woven-blanket": {
+      "handle": "fire-water-alien-metal-woven-blanket",
+      "title": "Fire Water Alien Metal Woven Blanket",
+      "images": [
+        "/mockups/425166c6af56.webp",
+        "/mockups/7524547d8e45.webp",
+        "/mockups/b0c53f312003.webp",
+        "/mockups/24ab87430cf2.webp",
+        "/mockups/a1ef4b25a6e8.webp"
+      ]
+    },
+    "ate-the-wrong-woven-blanket": {
+      "handle": "ate-the-wrong-woven-blanket",
+      "title": "Ate the Wrong Woven Blanket",
+      "images": [
+        "/mockups/cd9dc224ebaf.webp",
+        "/mockups/042dcfe860fd.webp",
+        "/mockups/db0b0472bcf5.webp",
+        "/mockups/947add661b49.webp",
+        "/mockups/6aaf2b075a6d.webp",
+        "/mockups/5035feb946ba.webp",
+        "/mockups/d1d026760ddd.webp"
+      ]
+    },
+    "stu-guitar-woven-blanket-king-gizzard-rats-nest-guitar-throw": {
+      "handle": "stu-guitar-woven-blanket-king-gizzard-rats-nest-guitar-throw",
+      "title": "Stu's Holy Explorer Woven Blanket",
+      "images": [
+        "/mockups/c4789f00b045.webp",
+        "/mockups/c0901a0391bb.webp",
+        "/mockups/f2b5c3fb2eb8.webp",
+        "/mockups/e711e6232e03.webp",
+        "/mockups/0377ec317d34.webp",
+        "/mockups/b326df9195d0.webp"
+      ]
+    },
+    "pulp-fiction-king-gizzard-mushroom-blanket": {
+      "handle": "pulp-fiction-king-gizzard-mushroom-blanket",
+      "title": "Pulp Fiction King Gizzard Mushroom Blanket",
+      "images": [
+        "/mockups/0dcb2cd5a001.webp",
+        "/mockups/a47f6a3ca988.webp",
+        "/mockups/5f90bc244aaf.webp",
+        "/mockups/66d124982efb.webp"
+      ]
+    }
+  }
+}
