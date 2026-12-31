@@ -42,44 +42,50 @@ let items: CartItem[] = EMPTY;
 let initialized = false;
 let listeners: Array<() => void> = [];
 let storageListening = false;
+let storageWritable = true;
 
-function readFromStorage(): CartItem[] {
-  if (typeof window === "undefined") return EMPTY;
+function readFromStorage(): CartItem[] | null {
+  if (typeof window === "undefined") return null;
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) return EMPTY;
     const parsed = JSON.parse(stored);
-    return Array.isArray(parsed) ? (parsed as CartItem[]) : EMPTY;
+    return Array.isArray(parsed) ? (parsed as CartItem[]) : null;
   } catch {
-    return EMPTY;
+    return null;
   }
 }
 
 function loadOnce() {
   if (initialized) return;
   initialized = true;
-  if (typeof window === "undefined") return;
-  items = readFromStorage();
+  const stored = readFromStorage();
+  if (stored !== null) items = stored;
 }
 
 function syncFromStorage() {
   initialized = true;
-  if (typeof window === "undefined") return;
-  items = readFromStorage();
+  if (!storageWritable) return;
+  const stored = readFromStorage();
+  if (stored !== null) items = stored;
 }
 
 function handleStorageEvent(event: StorageEvent) {
   if (event.key !== STORAGE_KEY && event.key !== null) return;
-  syncFromStorage();
-  for (const l of listeners) l();
+  const stored = readFromStorage();
+  if (stored !== null) {
+    items = stored;
+    for (const l of listeners) l();
+  }
 }
 
 function persist() {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    storageWritable = true;
   } catch {
-    // ignore storage write failures
+    storageWritable = false;
   }
 }
 
