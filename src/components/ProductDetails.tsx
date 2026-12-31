@@ -80,6 +80,7 @@ export default function ProductDetails({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          source: "buy_now",
           items: [
             {
               productId: product.id,

@@ -27,6 +27,7 @@ export default function CartPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          source: "cart",
           items: items.map((item) => ({
             productId: item.productId,
             productHandle: item.productHandle,

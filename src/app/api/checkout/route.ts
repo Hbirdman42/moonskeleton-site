@@ -116,12 +116,17 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { items?: CheckoutItemRequest[] };
+  let body: { items?: CheckoutItemRequest[]; source?: "cart" | "buy_now" };
   try {
-    body = (await request.json()) as { items?: CheckoutItemRequest[] };
+    body = (await request.json()) as {
+      items?: CheckoutItemRequest[];
+      source?: "cart" | "buy_now";
+    };
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
+
+  const checkoutSource = body.source === "buy_now" ? "buy_now" : "cart";
 
   const requestedItems = body.items;
   if (!Array.isArray(requestedItems) || requestedItems.length === 0) {
@@ -251,7 +256,7 @@ export async function POST(request: Request) {
     ],
     phone_number_collection: { enabled: true },
     metadata: packPrintifyMetadata(printifyItems),
-    success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+    success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}&source=${checkoutSource}`,
     cancel_url: `${origin}/cart`,
   });
 

@@ -8,7 +8,10 @@ export default function CheckoutSuccessPage() {
   const { clear } = useCart();
 
   useEffect(() => {
-    clear();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("source") === "cart") {
+      clear();
+    }
   }, [clear]);
 
   return (
