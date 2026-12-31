@@ -42,12 +42,12 @@ export default function ProductDetails({
   const isShopifyFallback =
     !product.buyUrl &&
     IS_SHOPIFY_CONFIGURED &&
-    Boolean(selectedVariant?.id.startsWith("gid://shopify/"));
-  const buyUrl =
-    product.buyUrl ||
-    (isShopifyFallback && selectedVariant
+    product.id.startsWith("gid://shopify/");
+  const buyUrl = isShopifyFallback
+    ? selectedVariant
       ? getCheckoutUrl(selectedVariant.id)
-      : POPUP_STORE_URL);
+      : null
+    : product.buyUrl || POPUP_STORE_URL;
 
   const currentImage = images[selectedImageIdx];
 
@@ -148,14 +148,24 @@ export default function ProductDetails({
 
         {/* Buy button */}
         <div className="space-y-3">
-          <a
-            href={buyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center w-full px-8 py-4 rounded-lg bg-accent-dim text-white text-lg font-bold hover:bg-accent transition-colors"
-          >
-            {isShopifyFallback ? "Buy Now" : "Buy on Printify"} &rarr;
-          </a>
+          {buyUrl ? (
+            <a
+              href={buyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-full px-8 py-4 rounded-lg bg-accent-dim text-white text-lg font-bold hover:bg-accent transition-colors"
+            >
+              {isShopifyFallback ? "Buy Now" : "Buy on Printify"} &rarr;
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center justify-center w-full px-8 py-4 rounded-lg bg-surface-light border border-border text-muted text-lg font-bold cursor-not-allowed"
+            >
+              Select an available option
+            </button>
+          )}
           <p className="text-center text-xs text-muted">
             {isShopifyFallback
               ? "Secure checkout powered by Shopify."
