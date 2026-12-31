@@ -352,9 +352,14 @@ export async function getPrintifyCollections(): Promise<ShopifyCollection[]> {
   }));
 }
 
+const COLLECTION_HANDLE_ALIASES: Record<string, string> = {
+  "moon-skeleton-original-designs": "moon-skeleton-originals",
+};
+
 export async function getPrintifyCollectionByHandle(
   handle: string
 ): Promise<ShopifyCollection | null> {
+  const canonicalHandle = COLLECTION_HANDLE_ALIASES[handle] ?? handle;
   const collections = await getPrintifyCollections();
-  return collections.find((c) => c.handle === handle) ?? null;
+  return collections.find((c) => c.handle === canonicalHandle) ?? null;
 }
