@@ -22,6 +22,7 @@ export interface ShopifyProduct {
   handle: string;
   description: string;
   descriptionHtml: string;
+  buyUrl?: string;
   priceRange: {
     minVariantPrice: ShopifyPrice;
     maxVariantPrice: ShopifyPrice;
