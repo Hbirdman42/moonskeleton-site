@@ -33,12 +33,11 @@ export default function ProductDetails({
     }
   );
 
-  const selectedVariant =
-    product.variants.edges.find((e) =>
-      e.node.selectedOptions.every(
-        (opt) => selectedOptions[opt.name] === opt.value
-      )
-    )?.node ?? product.variants.edges[0]?.node;
+  const selectedVariant = product.variants.edges.find((e) =>
+    e.node.selectedOptions.every(
+      (opt) => selectedOptions[opt.name] === opt.value
+    )
+  )?.node;
 
   const isShopifyFallback =
     !product.buyUrl &&
