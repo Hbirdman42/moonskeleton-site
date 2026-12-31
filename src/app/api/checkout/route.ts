@@ -14,28 +14,7 @@ interface CheckoutItemRequest {
 }
 
 const ALLOWED_COUNTRIES: Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[] =
-  [
-    "US",
-    "CA",
-    "GB",
-    "AU",
-    "NZ",
-    "DE",
-    "FR",
-    "NL",
-    "ES",
-    "IT",
-    "IE",
-    "SE",
-    "NO",
-    "DK",
-    "FI",
-    "BE",
-    "AT",
-    "CH",
-    "PT",
-    "JP",
-  ];
+  ["US"];
 
 const DEFAULT_SITE_ORIGIN = "https://www.moonskeleton.com";
 
@@ -231,10 +210,13 @@ export async function POST(request: Request) {
 
   const stripe = new Stripe(stripeSecret);
 
+  const automaticTaxEnabled = process.env.STRIPE_AUTOMATIC_TAX === "true";
+
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     line_items: lineItems,
     allow_promotion_codes: true,
+    ...(automaticTaxEnabled ? { automatic_tax: { enabled: true } } : {}),
     shipping_address_collection: {
       allowed_countries: ALLOWED_COUNTRIES,
     },

@@ -188,7 +188,7 @@ export default function CartPage() {
               </span>
             </div>
             <p className="text-sm text-muted">
-              Taxes, discounts and shipping calculated at checkout.
+              Discounts and shipping calculated at checkout.
             </p>
             <p className="text-sm text-muted">
               Use code{" "}
