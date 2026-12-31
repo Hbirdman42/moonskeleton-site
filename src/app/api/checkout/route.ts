@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import {
   calculatePrintifyStandardShipping,
-  getPrintifyAllProducts,
+  getPrintifyAllProductsFresh,
   type PrintifyLineItemInput,
 } from "@/lib/printify";
 
@@ -139,7 +139,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const products = await getPrintifyAllProducts();
+  const products = await getPrintifyAllProductsFresh();
   const origin = getSiteOrigin(request);
 
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];

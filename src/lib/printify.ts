@@ -299,32 +299,34 @@ interface TaggedProduct {
   searchText: string;
 }
 
-const getMappedPrintifyProducts = unstable_cache(
-  async (): Promise<TaggedProduct[]> => {
-    const raw = await fetchAllPrintifyRawProducts();
+async function fetchMappedPrintifyProducts(): Promise<TaggedProduct[]> {
+  const raw = await fetchAllPrintifyRawProducts();
 
-    const usedHandles = new Set<string>();
-    const results: TaggedProduct[] = [];
+  const usedHandles = new Set<string>();
+  const results: TaggedProduct[] = [];
 
-    for (const p of raw) {
-      const baseSlug = slugify(p.title) || p.id;
-      if (!isActivePrintifyProduct(p, baseSlug)) continue;
+  for (const p of raw) {
+    const baseSlug = slugify(p.title) || p.id;
+    if (!isActivePrintifyProduct(p, baseSlug)) continue;
 
-      let handle = baseSlug;
-      if (usedHandles.has(handle)) {
-        handle = `${handle}-${p.id.slice(-4)}`;
-      }
-      usedHandles.add(handle);
-
-      const mapped = mapPrintifyProduct(p, handle);
-      if (!mapped) continue;
-
-      const searchText = `${p.title} ${(p.tags || []).join(" ")}`.toLowerCase();
-      results.push({ product: mapped, searchText });
+    let handle = baseSlug;
+    if (usedHandles.has(handle)) {
+      handle = `${handle}-${p.id.slice(-4)}`;
     }
+    usedHandles.add(handle);
 
-    return results;
-  },
+    const mapped = mapPrintifyProduct(p, handle);
+    if (!mapped) continue;
+
+    const searchText = `${p.title} ${(p.tags || []).join(" ")}`.toLowerCase();
+    results.push({ product: mapped, searchText });
+  }
+
+  return results;
+}
+
+const getMappedPrintifyProducts = unstable_cache(
+  fetchMappedPrintifyProducts,
   ["printify-mapped-products-v2"],
   { revalidate: 120 }
 );
@@ -335,6 +337,11 @@ const GIZZ_RE =
 
 export async function getPrintifyAllProducts(): Promise<ShopifyProduct[]> {
   const items = await getMappedPrintifyProducts();
+  return items.map((i) => i.product);
+}
+
+export async function getPrintifyAllProductsFresh(): Promise<ShopifyProduct[]> {
+  const items = await fetchMappedPrintifyProducts();
   return items.map((i) => i.product);
 }
 
